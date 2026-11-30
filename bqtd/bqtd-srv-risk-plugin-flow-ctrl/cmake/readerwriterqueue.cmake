@@ -11,7 +11,7 @@ set(READERWRITER_QUEUE_ROOT    ${3RDPARTY_PATH}/readerwriterqueue)
 set(READERWRITER_QUEUE_INC_DIR ${READERWRITER_QUEUE_ROOT}/src/readerwriterqueue-${READERWRITER_QUEUE_VER}/)
 set(READERWRITER_QUEUE_INSTALL echo "install readerwriter queue")
 
-set(READERWRITER_QUEUE_URL https://github.com/cameron314/readerwriterqueue/archive/refs/tags/v${READERWRITER_QUEUE_VER}.tar.gz)
+set(READERWRITER_QUEUE_URL https://gh-proxy.com/https://github.com/cameron314/readerwriterqueue/archive/refs/tags/v${READERWRITER_QUEUE_VER}.tar.gz)
 
 ExternalProject_Add(readerwriterqueue-${READERWRITER_QUEUE_VER}
     URL               ${READERWRITER_QUEUE_URL}

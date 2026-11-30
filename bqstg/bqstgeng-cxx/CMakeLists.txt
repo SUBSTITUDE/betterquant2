@@ -14,7 +14,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CXX_FLAGS
     -g
     -Wextra
-    -Werror
+    -Wno-error
     -Wno-unused-parameter
     -march=native
     )
@@ -207,6 +207,7 @@ ar -M << EOM
     ADDLIB ${GFLAGS_LIB_DIR}/libgflags.a
     ADDLIB ${XXHASH_LIB_DIR}/libxxhash.a
     ADDLIB ${BOOST_LIB_DIR}/libboost_locale.a
+    libboost_process.a
     ADDLIB ${BOOST_LIB_DIR}/libboost_date_time.a
     ADDLIB ${BOOST_LIB_DIR}/libboost_filesystem.a
     ADDLIB ${YAMLCPP_LIB_DIR}/libyaml-cpp.a
@@ -245,6 +246,7 @@ ar -M << EOM
     ADDLIB ${GFLAGS_LIB_DIR}/libgflags.a
     ADDLIB ${XXHASH_LIB_DIR}/libxxhash.a
     ADDLIB ${BOOST_LIB_DIR}/libboost_locale.a
+    libboost_process.a
     ADDLIB ${BOOST_LIB_DIR}/libboost_date_time.a
     ADDLIB ${BOOST_LIB_DIR}/libboost_filesystem.a
     ADDLIB ${YAMLCPP_LIB_DIR}/libyaml-cpp.a

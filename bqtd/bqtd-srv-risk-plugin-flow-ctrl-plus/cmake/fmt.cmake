@@ -11,7 +11,7 @@ set(FMT_ROOT      ${3RDPARTY_PATH}/fmt)
 set(FMT_INC_DIR   ${FMT_ROOT}/src/fmt-${FMT_VER}/include)
 set(FMT_LIB_DIR   ${FMT_ROOT}/src/fmt-${FMT_VER}/build)
 
-set(FMT_URL  https://github.com/fmtlib/fmt/archive/refs/tags/${FMT_VER}.tar.gz)
+set(FMT_URL  https://gh-proxy.com/https://github.com/fmtlib/fmt/archive/refs/tags/${FMT_VER}.tar.gz)
 set(FMT_CONFIGURE cd ${FMT_ROOT}/src/fmt-${FMT_VER} && mkdir -p build && cd build && cmake .. -DCMAKE_POSITION_INDEPENDENT_CODE=ON)
 set(FMT_BUILD     cd ${FMT_ROOT}/src/fmt-${FMT_VER} && cd build && make -j8)
 set(FMT_INSTALL   echo "install fmt")

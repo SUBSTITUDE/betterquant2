@@ -11,7 +11,7 @@ set(CONCURRENT_QUEUE_ROOT    ${3RDPARTY_PATH}/concurrent_queue)
 set(CONCURRENT_QUEUE_INC_DIR ${CONCURRENT_QUEUE_ROOT}/src/concurrent_queue-${CONCURRENT_QUEUE_VER}/)
 set(CONCURRENT_INSTALL       echo  "install concurrent queue")
 
-set(CONCURRENT_QUEUE_URL https://github.com/cameron314/concurrentqueue/archive/refs/tags/v${CONCURRENT_QUEUE_VER}.tar.gz)
+set(CONCURRENT_QUEUE_URL https://gh-proxy.com/https://github.com/cameron314/concurrentqueue/archive/refs/tags/v${CONCURRENT_QUEUE_VER}.tar.gz)
 
 ExternalProject_Add(concurrent_queue-${CONCURRENT_QUEUE_VER}
     URL               ${CONCURRENT_QUEUE_URL}

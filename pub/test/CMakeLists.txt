@@ -65,6 +65,7 @@ endif()
 target_link_libraries(${TEST_PROJECT_NAME}
     libboost_filesystem.a
     libboost_locale.a
+    libboost_process.a
     libyyjson.a
     libfmt.a
     libgtest.a

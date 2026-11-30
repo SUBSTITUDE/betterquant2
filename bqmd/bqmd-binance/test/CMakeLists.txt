@@ -55,6 +55,7 @@ target_link_directories(${TEST_PROJECT_NAME}
 target_link_libraries(${TEST_PROJECT_NAME}
     libyyjson.a
     libfmt.a
+    libboost_locale.a
     libgtest.a
     libgmock.a
     dl

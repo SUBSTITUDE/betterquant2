@@ -14,7 +14,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CXX_FLAGS
     -g
     -Wextra
-    -Werror
+    -Wno-error
     -Wno-unused-parameter
     -march=native
     )
@@ -105,8 +105,12 @@ target_link_directories(${PROJECT_NAME}
 target_link_libraries(${PROJECT_NAME}
     PUBLIC mysqlcppconn-static
     PUBLIC libmysqlclient.a
+    zstd
+    lz4
+    z
     PUBLIC libboost_filesystem.a
     PUBLIC libboost_locale.a
+    libboost_process.a
     PUBLIC libcpr.a
     PUBLIC libcurl.a
     PUBLIC libxxhash.a

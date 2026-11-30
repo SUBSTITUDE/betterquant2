@@ -11,7 +11,7 @@ set(MYSQLCPPCONN_ROOT      ${3RDPARTY_PATH}/mysqlcppconn)
 set(MYSQLCPPCONN_INC_DIR   /user/local/include/)
 set(MYSQLCPPCONN_LIB_DIR   /user/local/lib/)
 
-set(MYSQLCPPCONN_URL       https://github.com/mysql/mysql-connector-cpp/archive/${MYSQLCPPCONN_VER}.tar.gz)
+set(MYSQLCPPCONN_URL       https://gh-proxy.com/https://github.com/mysql/mysql-connector-cpp/archive/${MYSQLCPPCONN_VER}.tar.gz)
 set(MYSQLCPPCONN_CONFIGURE cd ${MYSQLCPPCONN_ROOT}/src/mysqlcppconn-${MYSQLCPPCONN_VER} && mkdir -p build && cd build && cmake .. -DMYSQLCLIENT_STATIC_BINDING:BOOL=1)
 set(MYSQLCPPCONN_BUILD     cd ${MYSQLCPPCONN_ROOT}/src/mysqlcppconn-${MYSQLCPPCONN_VER} && cd build && make && make install)
 set(MYSQLCPPCONN_INSTALL   echo "install mysqlcppconn")

@@ -11,10 +11,10 @@ set(ICEORYX_ROOT      ${3RDPARTY_PATH}/iceoryx)
 set(ICEORYX_INC_DIR   /usr/local/include/iceoryx/v${ICEORYX_VER}/)
 set(ICEORYX_LIB_DIR   /usr/local/lib)
 
-set(ICEORYX_URL           https://github.com/eclipse-iceoryx/iceoryx/archive/refs/tags/v${ICEORYX_VER}.tar.gz)
+set(ICEORYX_URL           https://gh-proxy.com/https://github.com/eclipse-iceoryx/iceoryx/archive/refs/tags/v${ICEORYX_VER}.tar.gz)
 set(ICEORYX_CONFIGURE     cd ${ICEORYX_ROOT}/src/iceoryx-${ICEORYX_VER} && cmake -Bbuild -Hiceoryx_meta && cmake -Bbuild -Hiceoryx_meta -DCMAKE_PREFIX_PATH=$(PWD)/build/dependencies/)
 set(ICEORYX_BUILD         cd ${ICEORYX_ROOT}/src/iceoryx-${ICEORYX_VER} && cmake --build build)
-set(ICEORYX_INSTALL       cd ${ICEORYX_ROOT}/src/iceoryx-${ICEORYX_VER} && sudo cmake --build build --target install)
+set(ICEORYX_INSTALL       cd ${ICEORYX_ROOT}/src/iceoryx-${ICEORYX_VER} && echo install_iceoryx)
 
 ExternalProject_Add(iceoryx-${ICEORYX_VER}
     URL                   ${ICEORYX_URL}

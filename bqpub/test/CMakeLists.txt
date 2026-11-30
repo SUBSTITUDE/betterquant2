@@ -77,9 +77,13 @@ endif()
 
 target_link_libraries(${TEST_PROJECT_NAME}
     libboost_locale.a
+    libboost_process.a
     libboost_date_time.a
     mysqlcppconn-static
     libmysqlclient.a
+    zstd
+    lz4
+    z
     libabsl_raw_hash_set.a
     libabsl_flags_reflection.a
     libabsl_hash.a

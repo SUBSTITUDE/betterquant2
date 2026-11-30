@@ -11,7 +11,7 @@ set(UNORDERED_DENSE_ROOT    ${3RDPARTY_PATH}/unordered-dense)
 set(UNORDERED_DENSE_INC_DIR ${UNORDERED_DENSE_ROOT}/src/unordered-dense-${UNORDERED_DENSE_VER}/include)
 set(UNORDERED_DENSE_INSTALL echo "install unordered-dense to ${UNORDERED_DENSE_INC_DIR}")
 
-set(UNORDERED_DENSE_URL https://github.com/martinus/unordered_dense/archive/refs/tags/v${UNORDERED_DENSE_VER}.tar.gz)
+set(UNORDERED_DENSE_URL https://gh-proxy.com/https://github.com/martinus/unordered_dense/archive/refs/tags/v${UNORDERED_DENSE_VER}.tar.gz)
 
 ExternalProject_Add(unordered-dense-${UNORDERED_DENSE_VER}
     URL               ${UNORDERED_DENSE_URL}

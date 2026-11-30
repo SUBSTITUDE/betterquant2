@@ -11,7 +11,7 @@ set(YAMLCPP_ROOT      ${3RDPARTY_PATH}/yaml-cpp)
 set(YAMLCPP_INC_DIR   ${YAMLCPP_ROOT}/src/yaml-cpp-${YAMLCPP_VER}/include)
 set(YAMLCPP_LIB_DIR   ${YAMLCPP_ROOT}/src/yaml-cpp-${YAMLCPP_VER}/build)
 
-set(YAMLCPP_URL           https://github.com/jbeder/yaml-cpp/archive/refs/tags/yaml-cpp-${YAMLCPP_VER}.tar.gz)
+set(YAMLCPP_URL           https://gh-proxy.com/https://github.com/jbeder/yaml-cpp/archive/refs/tags/yaml-cpp-${YAMLCPP_VER}.tar.gz)
 set(YAMLCPP_CONFIGURE     cd ${YAMLCPP_ROOT}/src/yaml-cpp-${YAMLCPP_VER} && mkdir -p build && cd build && cmake .. -DCMAKE_POSITION_INDEPENDENT_CODE=ON)
 set(YAMLCPP_BUILD         cd ${YAMLCPP_ROOT}/src/yaml-cpp-${YAMLCPP_VER} && cd build && make CXXFLAGS+='-fPIC')
 set(YAMLCPP_INSTALL       cd ${YAMLCPP_ROOT}/src/yaml-cpp-${YAMLCPP_VER} && cd build && make install)

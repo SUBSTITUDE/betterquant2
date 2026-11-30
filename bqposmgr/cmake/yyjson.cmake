@@ -11,7 +11,7 @@ set(YYJSON_ROOT      ${3RDPARTY_PATH}/yyjson)
 set(YYJSON_INC_DIR   ${YYJSON_ROOT}/src/yyjson-${YYJSON_VER}/src)
 set(YYJSON_LIB_DIR   ${YYJSON_ROOT}/src/yyjson-${YYJSON_VER}/build)
 
-set(YYJSON_URL           https://github.com/ibireme/yyjson/archive/refs/tags/${YYJSON_VER}.tar.gz)
+set(YYJSON_URL           https://gh-proxy.com/https://github.com/ibireme/yyjson/archive/refs/tags/${YYJSON_VER}.tar.gz)
 set(YYJSON_CONFIGURE     cd ${YYJSON_ROOT}/src/yyjson-${YYJSON_VER} )
 set(YYJSON_BUILD         cd ${YYJSON_ROOT}/src/yyjson-${YYJSON_VER} && mkdir build && cd build && cmake .. && make CXXFLAGS+='-fPIC')
 set(YYJSON_INSTALL       echo "install yyjson")

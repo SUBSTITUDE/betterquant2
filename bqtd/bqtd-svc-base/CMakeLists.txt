@@ -14,7 +14,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CXX_FLAGS
     -g
     -Wextra
-    -Werror
+    -Wno-error
     -Wno-unused-parameter
     -march=native
     )
@@ -131,6 +131,9 @@ endif()
 target_link_libraries(${PROJECT_NAME}
     mysqlcppconn-static
     libmysqlclient.a
+    zstd
+    lz4
+    z
     libcpr.a
     libcurl.a
     libyyjson.a

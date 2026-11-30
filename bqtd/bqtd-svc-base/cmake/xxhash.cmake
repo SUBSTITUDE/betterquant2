@@ -11,7 +11,7 @@ set(XXHASH_ROOT      ${3RDPARTY_PATH}/xxHash)
 set(XXHASH_INC_DIR   ${XXHASH_ROOT}/src/xxHash-${XXHASH_VER})
 set(XXHASH_LIB_DIR   ${XXHASH_ROOT}/src/xxHash-${XXHASH_VER})
 
-set(XXHASH_URL           https://github.com/Cyan4973/xxHash/archive/refs/tags/v${XXHASH_VER}.tar.gz)
+set(XXHASH_URL           https://gh-proxy.com/https://github.com/Cyan4973/xxHash/archive/refs/tags/v${XXHASH_VER}.tar.gz)
 set(XXHASH_CONFIGURE     cd ${XXHASH_ROOT}/src/xxHash-${XXHASH_VER} )
 set(XXHASH_BUILD         cd ${XXHASH_ROOT}/src/xxHash-${XXHASH_VER} && make CXXFLAGS+='-fPIC')
 set(XXHASH_INSTALL       cd ${XXHASH_ROOT}/src/xxHash-${XXHASH_VER} && make install)

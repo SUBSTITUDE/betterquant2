@@ -11,7 +11,7 @@ set(ROBIN_MAP_ROOT    ${3RDPARTY_PATH}/robin-map)
 set(ROBIN_MAP_INC_DIR ${ROBIN_MAP_ROOT}/src/robin-map-${ROBIN_MAP_VER}/include)
 set(ROBIN_MAP_INSTALL echo "install robin-map to ${ROBIN_MAP_INC_DIR}")
 
-set(ROBIN_MAP_URL https://github.com/Tessil/robin-map/archive/refs/tags/v${ROBIN_MAP_VER}.tar.gz)
+set(ROBIN_MAP_URL https://gh-proxy.com/https://github.com/Tessil/robin-map/archive/refs/tags/v${ROBIN_MAP_VER}.tar.gz)
 
 ExternalProject_Add(robin-map-${ROBIN_MAP_VER}
     URL               ${ROBIN_MAP_URL}

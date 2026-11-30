@@ -11,7 +11,7 @@ set(RAPIDJSON_ROOT    ${3RDPARTY_PATH}/rapidjson)
 set(RAPIDJSON_INC_DIR ${RAPIDJSON_ROOT}/src/rapidjson-${RAPIDJSON_VER}/include)
 set(RAPIDJSON_INSTALL echo "install rapidjson")
 
-set(RAPIDJSON_URL https://github.com/Tencent/rapidjson/archive/v${RAPIDJSON_VER}.tar.gz)
+set(RAPIDJSON_URL https://gh-proxy.com/https://github.com/Tencent/rapidjson/archive/v${RAPIDJSON_VER}.tar.gz)
 
 ExternalProject_Add(rapidjson-${RAPIDJSON_VER}
     URL               ${RAPIDJSON_URL}

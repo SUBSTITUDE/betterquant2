@@ -11,7 +11,7 @@ set(GFLAGS_ROOT      ${3RDPARTY_PATH}/gflags)
 set(GFLAGS_INC_DIR   ${GFLAGS_ROOT}/src/gflags-${GFLAGS_VER}/include)
 set(GFLAGS_LIB_DIR   ${GFLAGS_ROOT}/src/gflags-${GFLAGS_VER}/lib)
 
-set(GFLAGS_URL           https://github.com/gflags/gflags/archive/v${GFLAGS_VER}.tar.gz)
+set(GFLAGS_URL           https://gh-proxy.com/https://github.com/gflags/gflags/archive/v${GFLAGS_VER}.tar.gz)
 set(GFLAGS_CONFIGURE     cd ${GFLAGS_ROOT}/src/gflags-${GFLAGS_VER} && cmake -DCMAKE_CXX_FLAGS=-fPIC -DCMAKE_INSTALL_PREFIX=${GFLAGS_ROOT}/src/gflags-${GFLAGS_VER} .)
 set(GFLAGS_BUILD         cd ${GFLAGS_ROOT}/src/gflags-${GFLAGS_VER} && make CXXFLAGS+='-fPIC')
 set(GFLAGS_INSTALL       cd ${GFLAGS_ROOT}/src/gflags-${GFLAGS_VER} && make install)

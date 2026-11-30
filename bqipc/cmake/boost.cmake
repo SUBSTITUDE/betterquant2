@@ -2,20 +2,20 @@ include(ExternalProject)
 include(cmake/config.cmake)
 
 set(BOOST_MAJOR_VER 1)
-set(BOOST_MINOR_VER 72)
+set(BOOST_MINOR_VER 90)
 set(BOOST_PATCH_VER 0)
-set(BOOST_URL_HASH  SHA256=59c9b274bc451cf91a9ba1dd2c7fdcaf5d60b1b3aa83f2c9fa143417cc660722)
+set(BOOST_URL_HASH  SHA256=9e6bee9ab529fb2b0733049692d57d10a72202af085e553539a05b4204211a6f)
 
 set(BOOST_VER           ${BOOST_MAJOR_VER}.${BOOST_MINOR_VER}.${BOOST_PATCH_VER})
-set(BOOST_DOWNLOAD_NAME boost_${BOOST_MAJOR_VER}_${BOOST_MINOR_VER}_${BOOST_PATCH_VER}.tar.bz2)
+set(BOOST_DOWNLOAD_NAME boost-${BOOST_VER}-b2-nodocs.tar.xz)
 
 set(BOOST_ROOT      ${3RDPARTY_PATH}/boost)
 set(BOOST_INC_DIR   /usr/local/include)
 set(BOOST_LIB_DIR   /usr/local/lib)
 
-set(BOOST_URL           https://boostorg.jfrog.io/artifactory/main/release/${BOOST_VER}/source/${BOOST_DOWNLOAD_NAME})
+set(BOOST_URL           https://gh-proxy.com/https://github.com/boostorg/boost/releases/download/boost-${BOOST_VER}/${BOOST_DOWNLOAD_NAME})
 set(BOOST_CONFIGURE     cd ${BOOST_ROOT}/src/boost-${BOOST_VER} && ./bootstrap.sh)
-set(BOOST_BUILD         cd ${BOOST_ROOT}/src/boost-${BOOST_VER} && ./b2 variant=release link=static threading=multi runtime-link=shared address-model=64 cxxflags=-fPIC --without-python install -j4)
+set(BOOST_BUILD         cd ${BOOST_ROOT}/src/boost-${BOOST_VER} && ./b2 variant=release link=static threading=multi runtime-link=shared address-model=64 cxxflags=-fPIC --with-date_time --with-filesystem --with-iostreams --with-locale --with-process --with-system install -j4)
 set(BOOST_INSTALL       echo "install boost")
 
 ExternalProject_Add(boost-${BOOST_VER}

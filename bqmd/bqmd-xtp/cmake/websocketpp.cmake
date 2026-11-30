@@ -11,7 +11,7 @@ set(WEBSOCKETPP_ROOT    ${3RDPARTY_PATH}/websocketpp)
 set(WEBSOCKETPP_INC_DIR ${WEBSOCKETPP_ROOT}/src/websocketpp-${WEBSOCKETPP_VER}/)
 set(WEBSOCKETPP_INSTALL echo "install websocketpp")
 
-set(WEBSOCKETPP_URL https://github.com/zaphoyd/websocketpp/archive/refs/tags/${WEBSOCKETPP_VER}.tar.gz)
+set(WEBSOCKETPP_URL https://gh-proxy.com/https://github.com/zaphoyd/websocketpp/archive/refs/tags/${WEBSOCKETPP_VER}.tar.gz)
 
 ExternalProject_Add(websocketpp-${WEBSOCKETPP_VER}
     URL               ${WEBSOCKETPP_URL}

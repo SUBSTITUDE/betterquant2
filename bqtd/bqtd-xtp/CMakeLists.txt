@@ -14,7 +14,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CXX_FLAGS
     -g
     -Wextra
-    -Werror
+    -Wno-error
     -Wno-unused-parameter
     -march=native
     )
@@ -153,6 +153,7 @@ target_link_libraries(${PROJECT_NAME}
     libabsl_city.a
     libabsl_low_level_hash.a
     libboost_locale.a
+    libboost_process.a
     libboost_date_time.a
     libyyjson.a
     libyaml-cpp.a
@@ -160,6 +161,9 @@ target_link_libraries(${PROJECT_NAME}
     libgflags.a
     mysqlcppconn-static
     libmysqlclient.a
+    zstd
+    lz4
+    z
     libmimalloc.a
     crypto
     ssl

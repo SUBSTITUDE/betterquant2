@@ -154,6 +154,7 @@ target_link_libraries(${PROJECT_NAME}
     libabsl_city.a
     libabsl_low_level_hash.a
     libboost_locale.a
+    libboost_process.a
     libboost_date_time.a
     libboost_filesystem.a
     libyyjson.a
@@ -162,6 +163,9 @@ target_link_libraries(${PROJECT_NAME}
     libgflags.a
     mysqlcppconn-static
     libmysqlclient.a
+    zstd
+    lz4
+    z
     libmimalloc.a
     crypto
     ssl

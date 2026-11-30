@@ -11,7 +11,7 @@ set(MIMALLOC_ROOT      ${3RDPARTY_PATH}/mimalloc)
 set(MIMALLOC_INC_DIR   ${MIMALLOC_ROOT}/src/mimalloc-${MIMALLOC_VER}/include/)
 set(MIMALLOC_LIB_DIR   ${MIMALLOC_ROOT}/src/mimalloc-${MIMALLOC_VER}/build/)
 
-set(MIMALLOC_URL       https://github.com/microsoft/mimalloc/archive/refs/tags/v${MIMALLOC_VER}.tar.gz)
+set(MIMALLOC_URL       https://gh-proxy.com/https://github.com/microsoft/mimalloc/archive/refs/tags/v${MIMALLOC_VER}.tar.gz)
 set(MIMALLOC_CONFIGURE cd ${MIMALLOC_ROOT}/src/mimalloc-${MIMALLOC_VER} && mkdir -p build && cd build && cmake ..)
 set(MIMALLOC_BUILD     cd ${MIMALLOC_ROOT}/src/mimalloc-${MIMALLOC_VER} && cd build && make)
 set(MIMALLOC_INSTALL   echo "install mimalloc")

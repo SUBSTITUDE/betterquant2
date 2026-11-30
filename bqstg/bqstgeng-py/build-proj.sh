@@ -2,10 +2,10 @@
 set -u
 set -e
 
-readonly PARALLEL_COMPILE_THREAD_NUM=6
-readonly SOLUTION_ROOT_DIR=/mnt/storage/work/betterquant2
+readonly PARALLEL_COMPILE_THREAD_NUM=1
+readonly SOLUTION_ROOT_DIR=/home/rootn/betterquant2
 
-readonly PYTHON_INC_DIR=/usr/include/python3.8
+readonly PYTHON_INC_DIR=/usr/include/python3.14
 
 readonly PROJ_NAME=$(pwd | awk -F'/' '{print $NF}' | awk -F'-' '{print $1}')
 readonly FILE_OF_CPP="\.cpp$\|\.cc$\|\.hpp$\|\.h$"

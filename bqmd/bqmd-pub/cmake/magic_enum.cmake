@@ -11,7 +11,7 @@ set(MAGIC_ENUM_ROOT    ${3RDPARTY_PATH}/magic_enum)
 set(MAGIC_ENUM_INC_DIR ${MAGIC_ENUM_ROOT}/src/magic_enum-${MAGIC_ENUM_VER}/include)
 set(MAGIC_INSTALL      echo "install magic enum")
 
-set(MAGIC_ENUM_URL https://github.com/Neargye/magic_enum/archive/refs/tags/v${MAGIC_ENUM_VER}.tar.gz)
+set(MAGIC_ENUM_URL https://gh-proxy.com/https://github.com/Neargye/magic_enum/archive/refs/tags/v${MAGIC_ENUM_VER}.tar.gz)
 
 ExternalProject_Add(magic_enum-${MAGIC_ENUM_VER}
     URL               ${MAGIC_ENUM_URL}

@@ -11,7 +11,7 @@ set(GTEST_ROOT      ${3RDPARTY_PATH}/gtest)
 set(GTEST_INC_DIR   ${GTEST_ROOT}/src/gtest-${GTEST_VER}/googletest/include/)
 set(GTEST_LIB_DIR   ${GTEST_ROOT}/src/gtest-${GTEST_VER}/build/lib/)
 
-set(GTEST_URL       https://github.com/google/googletest/archive/release-${GTEST_VER}.tar.gz)
+set(GTEST_URL       https://gh-proxy.com/https://github.com/google/googletest/archive/release-${GTEST_VER}.tar.gz)
 set(GTEST_CONFIGURE cd ${GTEST_ROOT}/src/gtest-${GTEST_VER} && mkdir -p build && cd build && cmake ..)
 set(GTEST_BUILD     cd ${GTEST_ROOT}/src/gtest-${GTEST_VER} && cd build && make)
 set(GTEST_INSTALL   echo "install gtest")

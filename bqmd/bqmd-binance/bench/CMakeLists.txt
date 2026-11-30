@@ -55,6 +55,7 @@ target_link_directories(${BENCH_PROJECT_NAME}
 target_link_libraries(${BENCH_PROJECT_NAME}
     libyyjson.a
     libfmt.a
+    libboost_locale.a
     libbenchmark.a
     dl
     pthread

@@ -12,7 +12,7 @@ set(CURL_INC_DIR   /usr/local/include)
 set(CURL_LIB_DIR   /usr/local/lib)
 
 # wget https://curl.haxx.se/download/curl-7.65.3.tar.gz
-set(CURL_URL           https://github.com/curl/curl/releases/download/curl-${CURL_MAJOR_VER}_${CURL_MINOR_VER}_${CURL_PATCH_VER}/curl-${CURL_VER}.tar.gz)
+set(CURL_URL           https://gh-proxy.com/https://github.com/curl/curl/releases/download/curl-${CURL_MAJOR_VER}_${CURL_MINOR_VER}_${CURL_PATCH_VER}/curl-${CURL_VER}.tar.gz)
 set(CURL_CONFIGURE     cd ${CURL_ROOT}/src/curl-${CURL_VER} && ./configure --with-openssl --disable-shared)
 set(CURL_BUILD         cd ${CURL_ROOT}/src/curl-${CURL_VER} && make CXXFLAGS+='-fPIC')
 set(CURL_INSTALL       cd ${CURL_ROOT}/src/curl-${CURL_VER} && make install)

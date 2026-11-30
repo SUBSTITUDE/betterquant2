@@ -11,7 +11,7 @@ set(NLOHMANN_JSON_ROOT    ${3RDPARTY_PATH}/nlohmann_json)
 set(NLOHMANN_JSON_INC_DIR ${NLOHMANN_JSON_ROOT}/src/nlohmann_json-${NLOHMANN_JSON_VER}/include)
 set(NLOHMANN_INSTALL      echo "install nlohmann")
 
-set(NLOHMANN_JSON_URL https://github.com/nlohmann/json/archive/refs/tags/v${NLOHMANN_JSON_VER}.tar.gz)
+set(NLOHMANN_JSON_URL https://gh-proxy.com/https://github.com/nlohmann/json/archive/refs/tags/v${NLOHMANN_JSON_VER}.tar.gz)
 
 ExternalProject_Add(nlohmann_json-${NLOHMANN_JSON_VER}
     URL               ${NLOHMANN_JSON_URL}

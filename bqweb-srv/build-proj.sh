@@ -2,15 +2,15 @@
 set -u
 set -e
 
-readonly PARALLEL_COMPILE_THREAD_NUM=6
-readonly SOLUTION_ROOT_DIR=/mnt/storage/work/betterquant2
+readonly PARALLEL_COMPILE_THREAD_NUM=1
+readonly SOLUTION_ROOT_DIR=/home/rootn/betterquant2
 
 readonly PROJ_NAME=$(pwd | awk -F'/' '{print $NF}')
 readonly FILE_OF_CPP="\.cpp$\|\.cc$\|\.hpp$\|\.h$"
 
 if [[ ! -d drogon ]]; then
-  git clone git@github.com:drogonframework/drogon.git
-  cd drogon && git submodule update --init && git reset --hard v1.8.2 && cd -
+  git clone https://ghfast.top/https://github.com/drogonframework/drogon.git
+  cd drogon && git -c url."https://ghfast.top/https://github.com/".insteadOf="https://github.com/" submodule update --init && git reset --hard v1.8.2 && cd -
 fi
 
 check_command_format() {

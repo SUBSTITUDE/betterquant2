@@ -1,16 +1,16 @@
-acctId: 10001
+acctId: 10002
 marketCodeGroup: [SHFE, CZCE, DCE, CFFEX, INE, GFEX]
 
 api:
   apiName: CTP
   flowPath: data/TD/CTP/flowpath-td
-  frontAddr: tcp://180.168.146.187:10201
+  frontAddr: tcp://182.254.243.31:30001
 # frontAddr: tcp://180.168.146.187:10130
   appID: simnow_client_test
   authCode: 0000000000000000
   brokerID: 9999
-  userID: 209057
-  password: 1122@3344X
+  userID: 282228
+  password: zxc1314520@
 
 simedMode:
   enabled: false

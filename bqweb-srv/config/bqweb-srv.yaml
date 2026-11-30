@@ -5,7 +5,7 @@ stgEngTaskDispatcherParam: moduleName=WebSrvTaskDispatcherParam;taskRandAssigned
 dbEngParam: svcName=dbEng; dbName=BetterQuant; host=0.0.0.0; port=3306; username=root; password=showmethemoney
 dbTaskDispatcherParam: moduleName=dbTaskDispatcher
 
-tdEngParam: host=0.0.0.0; port=0; db=; username=root; password=taosdata; connPoolSize=1
+tdEngParam: host=127.0.0.1; port=6030; db=marketData; username=root; password=taosdata; connPoolSize=1
 maxNumOfRecReturned: 10000
 
 thresholdForSessionTimeout: 3600 # 1 hours

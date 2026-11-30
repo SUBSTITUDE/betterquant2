@@ -1,9 +1,10 @@
 marketCodeGroup: [SHFE, CZCE, DCE, CFFEX, INE, GFEX]
 symbolType: Futures
 
-secOfWaitForSymbolTable: 15
+secOfWaitForSymbolTable: 300
 
-subAllMarketData: true
+subAllMarketData: false
+symbolCodeGroup: [au2701, al2701, IF2706, IC2706, IM2706]
 
 saveTickers: false
 saveTrades: false
@@ -22,21 +23,21 @@ loggerThresholdOfTopicRecvTimes: 100
 api:
   apiName: CTP
   flowPath: data/MD/CTP/flowpath-md
-  frontAddr: tcp://180.168.146.187:10211
+  frontAddr: tcp://182.254.243.31:30011
 # frontAddr: tcp://180.168.146.187:10131
   brokerID: 9999
-  userID: 
-  password:
+  userID: 282228
+  password: zxc1314520@
 
 apiOfTD:
   flowPath: data/MD/CTP/flowpath-td
-  frontAddr: tcp://180.168.146.187:10201
+  frontAddr: tcp://182.254.243.31:30001
 # frontAddr: tcp://180.168.146.187:10130
   appID: simnow_client_test
   authCode: 0000000000000000
   brokerID: 9999
-  userID: 209057
-  password: 1122@3344X
+  userID: 282228
+  password: zxc1314520@
 
 simedMode:
   enable: false
@@ -54,7 +55,7 @@ rawMDHandlerParam: moduleName=rawMDHandler; numOfUnprocessedTaskAlert=1000; task
 mdStorageSvcParam: moduleName=mdStorageSvc; numOfUnprocessedTaskAlert=1000; taskRandAllocThreadPoolSize=0; taskSpecificThreadPoolSize=4
 numOfMDWrittenToTDEngAtOneTime: 100
 
-tdEngParam: host=0.0.0.0; port=0; db=; username=root; password=taosdata; connPoolSize=4
+tdEngParam: host=127.0.0.1; port=6030; db=marketData; username=root; password=taosdata; connPoolSize=4
 
 dbEngParam: svcName=dbEng; dbName=BetterQuant; host=0.0.0.0; port=3306; username=root; password=showmethemoney
 dbTaskDispatcherParam: moduleName=dbTaskDispatcher

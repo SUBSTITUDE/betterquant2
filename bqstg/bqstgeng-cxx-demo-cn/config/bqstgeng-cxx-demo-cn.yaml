@@ -4,7 +4,7 @@ stgEngChannelOfWebSrv: "WEBSRV@StgEngChannel@Trade"
 
 stgId: 10000
 
-tdEngParam: host=0.0.0.0; port=0; db=; username=root; password=taosdata; connPoolSize=4
+tdEngParam: host=127.0.0.1; port=6030; db=marketData; username=root; password=taosdata; connPoolSize=4
 
 dbEngParam: svcName=dbEng; dbName=BetterQuant; host=0.0.0.0; port=3306; username=root; password=showmethemoney
 dbTaskDispatcherParam: moduleName=dbTaskDispatcher
@@ -13,7 +13,7 @@ webSrv: localhost
 
 stgInstTaskDispatcherParam: moduleName=StgInstTaskDispatcher;taskRandAssignedThreadPoolSize=0;taskSpecificThreadPoolSize=4
 
-tblMonitorOfSymbolInfo: "symbolCode in ('588180', '603123',  '000002',  'SF2305', 'IC2302')"
+tblMonitorOfSymbolInfo: "symbolCode in ('au2701', 'al2701', 'IF2706', 'IC2706', 'IM2706')"
 
 monitorSymbolTableChanges: false
 milliSecIntervalOfTBLMonitorOfSymbolInfo: 10000
@@ -25,7 +25,11 @@ timeoutOfQueryHisMD: 60000
 
 rootDirOfStgPrivateData: /dev/shm
 
-logger: 
+algoMgr:
+  taskDispatcherParam: moduleName=algoMgrTaskDispatcher;taskRandAssignedThreadPoolSize=0;taskSpecificThreadPoolSize=1;preCreateTaskSpecificThreadPool=1
+  usIntervalOfTaskHandler: 1
+
+logger:
   queueSize: 10000
   backingThreadsCount: 1
   defaultLoggerName: defaultLogger

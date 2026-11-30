@@ -27,7 +27,7 @@
 
 namespace bq::md::svc::ctp {
 
-BQQuoteSpi::BQQuoteSpi(MDSvcOfCN *mdSvc, CThostFtdcMdApi *api)
+BQQuoteSpi::BQQuoteSpi(MDSvcOfCN* mdSvc, CThostFtdcMdApi* api)
     : mdSvc_(mdSvc), api_(api) {}
 
 BQQuoteSpi::~BQQuoteSpi() {}
@@ -48,8 +48,8 @@ void BQQuoteSpi::OnHeartBeatWarning(int nTimeLapse) {
 }
 
 //! 登录请求响应
-void BQQuoteSpi::OnRspUserLogin(CThostFtdcRspUserLoginField *pRspUserLogin,
-                                CThostFtdcRspInfoField *pRspInfo,
+void BQQuoteSpi::OnRspUserLogin(CThostFtdcRspUserLoginField* pRspUserLogin,
+                                CThostFtdcRspInfoField* pRspInfo,
                                 int nRequestID, bool bIsLast) {
   const auto frontAddr = CONFIG["api"]["frontAddr"].as<std::string>();
   if (pRspInfo->ErrorID == 0) {
@@ -78,7 +78,7 @@ void BQQuoteSpi::subscribeAllMarketData() {
         mdSvc_->getSymbolInfoTable()->getExchSymbolCodeGroup();
     const auto tickerCount = exchSymbolCodeGroup.size();
 
-    char **ppInstrumentID = new char *[tickerCount];
+    char** ppInstrumentID = new char*[tickerCount];
     for (std::size_t i = 0; i < tickerCount; i++) {
       ppInstrumentID[i] = new char[sizeof(TThostFtdcInstrumentIDType)];
     }
@@ -87,7 +87,7 @@ void BQQuoteSpi::subscribeAllMarketData() {
          iter != std::end(exchSymbolCodeGroup); ++iter) {
       const auto pos = std::distance(std::begin(exchSymbolCodeGroup), iter);
       strncpy(ppInstrumentID[pos], iter->c_str(),
-              sizeof(ppInstrumentID[pos]) - 1);
+              sizeof(TThostFtdcInstrumentIDType) - 1);
     }
 
     api_->SubscribeMarketData(ppInstrumentID, tickerCount);
@@ -106,17 +106,17 @@ void BQQuoteSpi::subscribeAllMarketData() {
 }
 
 //! 登出请求响应
-void BQQuoteSpi::OnRspUserLogout(CThostFtdcUserLogoutField *pUserLogout,
-                                 CThostFtdcRspInfoField *pRspInfo,
+void BQQuoteSpi::OnRspUserLogout(CThostFtdcUserLogoutField* pUserLogout,
+                                 CThostFtdcRspInfoField* pRspInfo,
                                  int nRequestID, bool bIsLast) {}
 
 //! 请求查询组播合约响应
 void BQQuoteSpi::OnRspQryMulticastInstrument(
-    CThostFtdcMulticastInstrumentField *pMulticastInstrument,
-    CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) {}
+    CThostFtdcMulticastInstrumentField* pMulticastInstrument,
+    CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast) {}
 
 //! 错误应答
-void BQQuoteSpi::OnRspError(CThostFtdcRspInfoField *pRspInfo, int nRequestID,
+void BQQuoteSpi::OnRspError(CThostFtdcRspInfoField* pRspInfo, int nRequestID,
                             bool bIsLast) {
   const auto frontAddr = CONFIG["api"]["frontAddr"].as<std::string>();
   if (pRspInfo && pRspInfo->ErrorID != 0) {
@@ -127,8 +127,8 @@ void BQQuoteSpi::OnRspError(CThostFtdcRspInfoField *pRspInfo, int nRequestID,
 
 //! 订阅行情应答
 void BQQuoteSpi::OnRspSubMarketData(
-    CThostFtdcSpecificInstrumentField *pSpecificInstrument,
-    CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) {
+    CThostFtdcSpecificInstrumentField* pSpecificInstrument,
+    CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast) {
   const auto frontAddr = CONFIG["api"]["frontAddr"].as<std::string>();
   if (pRspInfo->ErrorID == 0) {
     LOG_D("Sub ticker of {} from {} success. ",
@@ -142,8 +142,8 @@ void BQQuoteSpi::OnRspSubMarketData(
 
 //! 取消订阅行情应答
 void BQQuoteSpi::OnRspUnSubMarketData(
-    CThostFtdcSpecificInstrumentField *pSpecificInstrument,
-    CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) {
+    CThostFtdcSpecificInstrumentField* pSpecificInstrument,
+    CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast) {
   const auto frontAddr = CONFIG["api"]["frontAddr"].as<std::string>();
   if (pRspInfo->ErrorID == 0) {
     LOG_I("Unsub ticker of {} from {} success. ",
@@ -157,17 +157,17 @@ void BQQuoteSpi::OnRspUnSubMarketData(
 
 //! 订阅询价应答
 void BQQuoteSpi::OnRspSubForQuoteRsp(
-    CThostFtdcSpecificInstrumentField *pSpecificInstrument,
-    CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) {}
+    CThostFtdcSpecificInstrumentField* pSpecificInstrument,
+    CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast) {}
 
 //! 取消订阅询价应答
 void BQQuoteSpi::OnRspUnSubForQuoteRsp(
-    CThostFtdcSpecificInstrumentField *pSpecificInstrument,
-    CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) {}
+    CThostFtdcSpecificInstrumentField* pSpecificInstrument,
+    CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast) {}
 
 //! 深度行情通知
 void BQQuoteSpi::OnRtnDepthMarketData(
-    CThostFtdcDepthMarketDataField *pDepthMarketData) {
+    CThostFtdcDepthMarketDataField* pDepthMarketData) {
   auto rawMD = mdSvc_->getRawMDHandler()->makeRawMD(
       MsgType::Tickers, pDepthMarketData,
       sizeof(CThostFtdcDepthMarketDataField), true);
@@ -175,7 +175,7 @@ void BQQuoteSpi::OnRtnDepthMarketData(
 }
 
 //! 询价通知
-void BQQuoteSpi::OnRtnForQuoteRsp(CThostFtdcForQuoteRspField *pForQuoteRsp) {
+void BQQuoteSpi::OnRtnForQuoteRsp(CThostFtdcForQuoteRspField* pForQuoteRsp) {
   std::cout << __func__ << std::endl;
 }
 

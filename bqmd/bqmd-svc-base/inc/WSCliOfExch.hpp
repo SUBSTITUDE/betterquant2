@@ -83,7 +83,8 @@ class WSCliOfExch {
 
  public:
   web::WSCliSPtr getWSCli() const { return wsCli_; }
-  TaskDispatcherSPtr<web::TaskFromSrvSPtr> getTaskDispatcher() const {
+  TaskDispatcherSPtr<web::TaskFromSrvSPtr, BlockType::Block> getTaskDispatcher()
+      const {
     return taskDispatcher_;
   }
 
@@ -91,7 +92,8 @@ class WSCliOfExch {
   MDSvc* mdSvc_;
 
   web::WSCliSPtr wsCli_{nullptr};
-  TaskDispatcherSPtr<web::TaskFromSrvSPtr> taskDispatcher_{nullptr};
+  TaskDispatcherSPtr<web::TaskFromSrvSPtr, BlockType::Block> taskDispatcher_{
+      nullptr};
 
   TopicGroupNeedMaintSPtr topicGroupNeedMaint_{nullptr};
   std::ext::spin_mutex mtxTopicGroupNeedMaint_;

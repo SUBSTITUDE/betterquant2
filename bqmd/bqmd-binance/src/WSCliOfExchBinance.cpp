@@ -157,7 +157,7 @@ std::string WSCliOfExchBinance::handleMDTrades(WSCliAsyncTaskSPtr& asyncTask) {
         trades->mdHeader_.localTs_ = asyncTask->task_->localTs_;
         trades->mdHeader_.marketCode_ = mdSvc_->getMarketCodeEnum();
         trades->mdHeader_.symbolType_ = mdSvc_->getSymbolTypeEnum();
-        strncpy(trades->mdHeader_.symbolCode_, symbolCode,
+        strncpy(trades->mdHeader_.symbolCode_, symbolCode.c_str(),
                 sizeof(trades->mdHeader_.symbolCode_) - 1);
         trades->mdHeader_.mdType_ = MDType::Trades;
         trades->tradeTime_ = tradeTime * 1000;
@@ -264,7 +264,7 @@ std::string WSCliOfExchBinance::handleMDTickers(WSCliAsyncTaskSPtr& asyncTask) {
         tickers->mdHeader_.localTs_ = asyncTask->task_->localTs_;
         tickers->mdHeader_.marketCode_ = mdSvc_->getMarketCodeEnum();
         tickers->mdHeader_.symbolType_ = mdSvc_->getSymbolTypeEnum();
-        strncpy(tickers->mdHeader_.symbolCode_, symbolCode,
+        strncpy(tickers->mdHeader_.symbolCode_, symbolCode.c_str(),
                 sizeof(tickers->mdHeader_.symbolCode_) - 1);
         tickers->mdHeader_.mdType_ = MDType::Tickers;
         tickers->lastPrice_ = CONV(Decimal, lastPrice);
@@ -383,7 +383,7 @@ std::string WSCliOfExchBinance::handleMDCandle(WSCliAsyncTaskSPtr& asyncTask) {
         candle->mdHeader_.localTs_ = asyncTask->task_->localTs_;
         candle->mdHeader_.marketCode_ = mdSvc_->getMarketCodeEnum();
         candle->mdHeader_.symbolType_ = mdSvc_->getSymbolTypeEnum();
-        strncpy(candle->mdHeader_.symbolCode_, symbolCode,
+        strncpy(candle->mdHeader_.symbolCode_, symbolCode.c_str(),
                 sizeof(candle->mdHeader_.symbolCode_) - 1);
         candle->mdHeader_.mdType_ = MDType::Candle;
         candle->open_ = CONV(Decimal, yyjson_get_str(valOpen));
@@ -469,7 +469,7 @@ std::string WSCliOfExchBinance::handleMDBooks(WSCliAsyncTaskSPtr& asyncTask) {
         books->mdHeader_.localTs_ = asyncTask->task_->localTs_;
         books->mdHeader_.marketCode_ = mdSvc_->getMarketCodeEnum();
         books->mdHeader_.symbolType_ = mdSvc_->getSymbolTypeEnum();
-        strncpy(books->mdHeader_.symbolCode_, symbolCode,
+        strncpy(books->mdHeader_.symbolCode_, symbolCode.c_str(),
                 sizeof(books->mdHeader_.symbolCode_) - 1);
         books->mdHeader_.mdType_ = MDType::Books;
 

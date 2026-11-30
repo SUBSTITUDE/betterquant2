@@ -376,33 +376,29 @@ SymbolTableMaintOfBinance::doMakeSymbolInfo(const Val& v) const {
 
   auto convertSymbolCode = [](const auto& symbolInfo) {
     std::string ret = "";
-    if (symbolInfo->symbolType == ENUM_TO_STR(SymbolType::Spot) {
+    if (symbolInfo->symbolType == ENUM_TO_STR(SymbolType::Spot)) {
       ret = fmt::format("{}{}{}", symbolInfo->baseCurrency, SEP_OF_SYMBOL_SPOT,
                         symbolInfo->quoteCurrency);
 
-    } else if (symbolInfo->symbolType ==
-               ENUM_TO_STR(SymbolType::Futures)) {
+    } else if (symbolInfo->symbolType == ENUM_TO_STR(SymbolType::Futures)) {
       ret = fmt::format("{}{}{}{}{}", symbolInfo->baseCurrency,
                         SEP_OF_SYMBOL_FUTURES, symbolInfo->quoteCurrency,
                         SEP_OF_SYMBOL_FUTURES, symbolInfo->alias);
 
     } else if (symbolInfo->symbolType == ENUM_TO_STR(SymbolType::Perp)) {
-      ret =
-          fmt::format("{}{}{}{}{}", symbolInfo->baseCurrency,
-                      SEP_OF_SYMBOL_PERP, symbolInfo->quoteCurrency,
-                      SEP_OF_SYMBOL_PERP, ENUM_TO_STR(SymbolType::Perp));
+      ret = fmt::format("{}{}{}{}{}", symbolInfo->baseCurrency,
+                        SEP_OF_SYMBOL_PERP, symbolInfo->quoteCurrency,
+                        SEP_OF_SYMBOL_PERP, ENUM_TO_STR(SymbolType::Perp));
 
-    } else if (symbolInfo->symbolType ==
-               ENUM_TO_STR(SymbolType::CFutures)) {
+    } else if (symbolInfo->symbolType == ENUM_TO_STR(SymbolType::CFutures)) {
       ret = fmt::format("{}{}{}{}{}", symbolInfo->baseCurrency,
                         SEP_OF_SYMBOL_FUTURES, symbolInfo->quoteCurrency,
                         SEP_OF_SYMBOL_FUTURES, symbolInfo->alias);
 
     } else if (symbolInfo->symbolType == ENUM_TO_STR(SymbolType::CPerp)) {
-      ret =
-          fmt::format("{}{}{}{}{}", symbolInfo->baseCurrency,
-                      SEP_OF_SYMBOL_PERP, symbolInfo->quoteCurrency,
-                      SEP_OF_SYMBOL_PERP, ENUM_TO_STR(SymbolType::CPerp));
+      ret = fmt::format("{}{}{}{}{}", symbolInfo->baseCurrency,
+                        SEP_OF_SYMBOL_PERP, symbolInfo->quoteCurrency,
+                        SEP_OF_SYMBOL_PERP, ENUM_TO_STR(SymbolType::CPerp));
     }
     return ret;
   };
@@ -460,15 +456,15 @@ SymbolTableMaintOfBinance::doMakeSymbolInfo(const Val& v) const {
   for (std::size_t i = 0; i < d["filters"].Size(); ++i) {
     const auto filterType = d["filters"][i]["filterType"].GetString();
     if (std::strcmp(filterType, "LOT_SIZE") == 0) {
-      rec->precOfOrderVol =
+      rec->precOfBidOrderVol = rec->precOfAskOrderVol =
           RemoveTrailingZero(d["filters"][i]["stepSize"].GetString());
-      rec->minOrderVol =
+      rec->minBidOrderVol = rec->minAskOrderVol =
           RemoveTrailingZero(d["filters"][i]["minQty"].GetString());
-      rec->maxOrderVol =
+      rec->maxBidOrderVol = rec->maxAskOrderVol =
           RemoveTrailingZero(d["filters"][i]["maxQty"].GetString());
     }
     if (std::strcmp(filterType, "PRICE_FILTER") == 0) {
-      rec->precOfOrderPrice =
+      rec->precOfBidOrderPrice = rec->precOfAskOrderPrice =
           RemoveTrailingZero(d["filters"][i]["tickSize"].GetString());
     }
   }

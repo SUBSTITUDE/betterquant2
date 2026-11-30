@@ -13,8 +13,8 @@
 #include "Config.hpp"
 #include "MDSvc.hpp"
 #include "MDSvcConst.hpp"
-#include "SHMIPCUtil.hpp"
 #include "SHMIPCTopicName.hpp"
+#include "SHMIPCUtil.hpp"
 #include "db/TBLRecSetMaker.hpp"
 #include "util/BQUtil.hpp"
 #include "util/Datetime.hpp"
@@ -106,7 +106,7 @@ void SymbolTableMaint::PubTopicOfSymbolChg(
         GetChannelFromAddr(mdSvc_->getAddrOfSHMSrv());
     const auto topic = fmt::format("{}{}SymbolAdd", channel, SEP_OF_TOPIC);
     const auto topicData = rec.second->getJsonStrOfAllFields();
-    PubTopic(mdSvc_->getSHMSrv(),TOPIC_NAME_SYMBOL_ONLINE, topic, topicData);
+    PubTopic(mdSvc_->getSHMSrv(), TOPIC_NAME_SYMBOL_ONLINE, topic, topicData);
   }
   // topic = MD@Binance@Spot@SymbolDel
   for (const auto& rec : *tblRecSetDel) {
@@ -190,28 +190,52 @@ void SymbolTableMaint::syncRecToTable(
 
 void SymbolTableMaint::setDftValForUninitFields(
     db::symbolInfo::RecordSPtr& symbolInfo) const {
-  if (symbolInfo->precOfOrderPrice.empty()) {
-    symbolInfo->precOfOrderPrice = CONV(std::string, UNDEFINED_FIELD_VALUE);
+  if (symbolInfo->precOfBidOrderPrice.empty()) {
+    symbolInfo->precOfBidOrderPrice = CONV(std::string, UNDEFINED_FIELD_VALUE);
   }
 
-  if (symbolInfo->precOfOrderVol.empty()) {
-    symbolInfo->precOfOrderVol = CONV(std::string, UNDEFINED_FIELD_VALUE);
+  if (symbolInfo->precOfAskOrderPrice.empty()) {
+    symbolInfo->precOfAskOrderPrice = CONV(std::string, UNDEFINED_FIELD_VALUE);
   }
 
-  if (symbolInfo->minOrderVol.empty()) {
-    symbolInfo->minOrderVol = CONV(std::string, UNDEFINED_FIELD_VALUE);
+  if (symbolInfo->precOfBidOrderVol.empty()) {
+    symbolInfo->precOfBidOrderVol = CONV(std::string, UNDEFINED_FIELD_VALUE);
   }
 
-  if (symbolInfo->maxOrderVol.empty()) {
-    symbolInfo->maxOrderVol = CONV(std::string, UNDEFINED_FIELD_VALUE);
+  if (symbolInfo->precOfAskOrderVol.empty()) {
+    symbolInfo->precOfAskOrderVol = CONV(std::string, UNDEFINED_FIELD_VALUE);
   }
 
-  if (symbolInfo->minOrderAmt.empty()) {
-    symbolInfo->minOrderAmt = CONV(std::string, UNDEFINED_FIELD_VALUE);
+  if (symbolInfo->minBidOrderVol.empty()) {
+    symbolInfo->minBidOrderVol = CONV(std::string, UNDEFINED_FIELD_VALUE);
   }
 
-  if (symbolInfo->maxOrderAmt.empty()) {
-    symbolInfo->maxOrderAmt = CONV(std::string, UNDEFINED_FIELD_VALUE);
+  if (symbolInfo->minAskOrderVol.empty()) {
+    symbolInfo->minAskOrderVol = CONV(std::string, UNDEFINED_FIELD_VALUE);
+  }
+
+  if (symbolInfo->maxBidOrderVol.empty()) {
+    symbolInfo->maxBidOrderVol = CONV(std::string, UNDEFINED_FIELD_VALUE);
+  }
+
+  if (symbolInfo->maxAskOrderVol.empty()) {
+    symbolInfo->maxAskOrderVol = CONV(std::string, UNDEFINED_FIELD_VALUE);
+  }
+
+  if (symbolInfo->minBidOrderAmt.empty()) {
+    symbolInfo->minBidOrderAmt = CONV(std::string, UNDEFINED_FIELD_VALUE);
+  }
+
+  if (symbolInfo->maxBidOrderAmt.empty()) {
+    symbolInfo->maxBidOrderAmt = CONV(std::string, UNDEFINED_FIELD_VALUE);
+  }
+
+  if (symbolInfo->minAskOrderAmt.empty()) {
+    symbolInfo->minAskOrderAmt = CONV(std::string, UNDEFINED_FIELD_VALUE);
+  }
+
+  if (symbolInfo->maxAskOrderAmt.empty()) {
+    symbolInfo->maxAskOrderAmt = CONV(std::string, UNDEFINED_FIELD_VALUE);
   }
 
   if (symbolInfo->contractMult.empty()) {

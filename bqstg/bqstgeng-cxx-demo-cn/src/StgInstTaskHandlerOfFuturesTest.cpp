@@ -23,16 +23,10 @@ void StgInstTaskHandlerOfFuturesTest::onStgStart() {
 
 void StgInstTaskHandlerOfFuturesTest::onStgInstStart(
     const StgInstInfoSPtr& stgInstInfo) {
-  getStgEng()->sub(stgInstInfo->stgInstId_,
-                   "MD@Binance@Futures@DOT-USDT-Futures@Trades");
-  getStgEng()->sub(stgInstInfo->stgInstId_,
-                   "MD@Binance@Futures@ETH-USDT-Futures@Trades");
-  getStgEng()->sub(stgInstInfo->stgInstId_,
-                   "MD@Binance@Futures@DOT-USDT-Futures@Tickers");
-  getStgEng()->sub(stgInstInfo->stgInstId_,
-                   "MD@Binance@Futures@DOT-USDT-Futures@Books@400");
-  getStgEng()->sub(stgInstInfo->stgInstId_,
-                   "MD@Binance@Futures@DOT-USDT-Futures@Candle");
+  getStgEng()->sub(stgInstInfo->stgInstId_, "MD@SHFE@Futures@au2701@Trades");
+  getStgEng()->sub(stgInstInfo->stgInstId_, "MD@SHFE@Futures@au2701@Tickers");
+  getStgEng()->sub(stgInstInfo->stgInstId_, "MD@SHFE@Futures@au2701@Books@400");
+  getStgEng()->sub(stgInstInfo->stgInstId_, "MD@SHFE@Futures@au2701@Candle");
 
   getStgEng()->sub(
       stgInstInfo->stgInstId_,
@@ -50,7 +44,7 @@ void StgInstTaskHandlerOfFuturesTest::onStgInstTimer(
     const StgInstInfoSPtr& stgInstInfo, const std::string& timerName) {
   static bool alreadyOrder = false;
   if (StgInstIdOfTriggerSignal(stgInstInfo) == 2 && alreadyOrder == false) {
-    const auto symbolCode = "ETH-USDT-Futures";
+    const auto symbolCode = "au2701";
     Decimal price = 0.0;
     {
       std::lock_guard<std::ext::spin_mutex> guard(mtxSymbol2Price_);
@@ -68,8 +62,8 @@ void StgInstTaskHandlerOfFuturesTest::onStgInstTimer(
       price *= 0.99;
     }
     price = static_cast<int>(price * 100) / 100.0;
-    getStgEng()->order(stgInstInfo, MarketCode::Binance, symbolCode, side,
-                       PosDirection::Open, price, 0.1, 100004);
+    getStgEng()->order(stgInstInfo, MarketCode::SHFE, symbolCode, side,
+                       PosDirection::Open, price, 1, 100004);
     alreadyOrder = true;
   }
 }
@@ -145,6 +139,11 @@ void StgInstTaskHandlerOfFuturesTest::onTickers(
   return;
 #endif
   LOG_D("{}: {}", stgInstInfo->stgInstId_, tickers->toStr());
+  //! 用 Tickers 的最新价更新价格缓存（CTP 行情只有快照，没有逐笔 Trades）
+  {
+    std::lock_guard<std::ext::spin_mutex> guard(mtxSymbol2Price_);
+    symbol2Price_[tickers->mdHeader_.symbolCode_] = tickers->lastPrice_;
+  }
 }
 
 void StgInstTaskHandlerOfFuturesTest::onOrderRet(

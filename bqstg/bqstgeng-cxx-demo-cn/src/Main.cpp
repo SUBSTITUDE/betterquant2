@@ -21,7 +21,7 @@ int main(int argc, char** argv) {
 
   const auto stgEng = std::make_shared<StgEng>(bq::FLAGS_conf);
   const auto stgInstTaskHandler =
-      std::make_shared<StgInstTaskHandlerOfSpotTest>(stgEng.get());
+      std::make_shared<StgInstTaskHandlerOfFuturesTest>(stgEng.get());
   if (const auto ret = stgEng->init(stgInstTaskHandler); ret != 0) {
     return EXIT_FAILURE;
   }

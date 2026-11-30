@@ -31,7 +31,7 @@ using namespace std;
 
 namespace bq::md::svc::ctp {
 
-BQTraderSpi::BQTraderSpi(MDSvcOfCN *mdSvc, CThostFtdcTraderApi *api)
+BQTraderSpi::BQTraderSpi(MDSvcOfCN* mdSvc, CThostFtdcTraderApi* api)
     : mdSvc_(mdSvc), api_(api) {}
 
 BQTraderSpi::~BQTraderSpi() {}
@@ -73,8 +73,8 @@ void BQTraderSpi::OnHeartBeatWarning(int nTimeLapse) {
 
 //! 客户端认证响应
 void BQTraderSpi::OnRspAuthenticate(
-    CThostFtdcRspAuthenticateField *pRspAuthenticateField,
-    CThostFtdcRspInfoField *pRspInfo, int nRequestID, bool bIsLast) {
+    CThostFtdcRspAuthenticateField* pRspAuthenticateField,
+    CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast) {
   const auto brokerID = CONFIG["apiOfTD"]["brokerID"].as<std::string>();
   const auto userID = CONFIG["apiOfTD"]["userID"].as<std::string>();
   const auto password = CONFIG["apiOfTD"]["password"].as<std::string>();
@@ -103,8 +103,8 @@ void BQTraderSpi::OnRspAuthenticate(
 }
 
 //! 登录请求响应
-void BQTraderSpi::OnRspUserLogin(CThostFtdcRspUserLoginField *pRspUserLogin,
-                                 CThostFtdcRspInfoField *pRspInfo,
+void BQTraderSpi::OnRspUserLogin(CThostFtdcRspUserLoginField* pRspUserLogin,
+                                 CThostFtdcRspInfoField* pRspInfo,
                                  int nRequestID, bool bIsLast) {
   const auto brokerID = CONFIG["apiOfTD"]["brokerID"].as<std::string>();
   const auto userID = CONFIG["apiOfTD"]["userID"].as<std::string>();
@@ -125,6 +125,49 @@ void BQTraderSpi::OnRspUserLogin(CThostFtdcRspUserLoginField *pRspUserLogin,
     return;
   }
 
+  //! 请求确认结算单（CTP 要求登录后先确认结算单，否则查询合约会被拒绝）
+  CThostFtdcSettlementInfoConfirmField req;
+  memset(&req, 0, sizeof(req));
+  strncpy(req.BrokerID, brokerID.c_str(), sizeof(req.BrokerID) - 1);
+  strncpy(req.InvestorID, userID.c_str(), sizeof(req.InvestorID) - 1);
+  const auto ret = api_->ReqSettlementInfoConfirm(&req, ++requestID_);
+  if (ret != 0) {
+    LOG_W("User {} of broker {} confirm settlement info failed. [ret = {}]",
+          userID, brokerID, frontAddr, ret);
+    return;
+  }
+}
+
+//! 登出请求响应
+void BQTraderSpi::OnRspUserLogout(CThostFtdcUserLogoutField* pUserLogout,
+                                  CThostFtdcRspInfoField* pRspInfo,
+                                  int nRequestID, bool bIsLast) {}
+
+//! 投资者结算结果确认响应
+void BQTraderSpi::OnRspSettlementInfoConfirm(
+    CThostFtdcSettlementInfoConfirmField* pSettlementInfoConfirm,
+    CThostFtdcRspInfoField* pRspInfo, int nRequestID, bool bIsLast) {
+  if (pRspInfo && pRspInfo->ErrorID != 0) {
+    LOG_E("Confirm settlement info failed. [{} - {}]", pRspInfo->ErrorID,
+          CodeConvert(pRspInfo->ErrorMsg, "gb2312", "utf8"));
+    return;
+  }
+
+  const auto brokerID = CONFIG["apiOfTD"]["brokerID"].as<std::string>();
+  const auto userID = CONFIG["apiOfTD"]["userID"].as<std::string>();
+  const auto frontAddr = CONFIG["apiOfTD"]["frontAddr"].as<std::string>();
+
+  //! 初始化码表过滤状态：统计需要加载的相关合约数量
+  wantedSymbolCount_ = 0;
+  wantedSymbolTotal_ = 0;
+  symbolTableDone_ = false;
+  if (CONFIG["symbolCodeGroup"]) {
+    for (const auto& sym : CONFIG["symbolCodeGroup"]) {
+      (void)sym;
+      ++wantedSymbolTotal_;
+    }
+  }
+
   //! 请求查询合约
   LOG_I("User {} of broker {} begin to query symbol table.", userID, brokerID);
   CThostFtdcQryInstrumentField req;
@@ -137,32 +180,72 @@ void BQTraderSpi::OnRspUserLogin(CThostFtdcRspUserLoginField *pRspUserLogin,
   }
 }
 
-//! 登出请求响应
-void BQTraderSpi::OnRspUserLogout(CThostFtdcUserLogoutField *pUserLogout,
-                                  CThostFtdcRspInfoField *pRspInfo,
-                                  int nRequestID, bool bIsLast) {}
+bool BQTraderSpi::isSymbolCodeWanted(const std::string& exchSymbolCode) {
+  //! 未配置 symbolCodeGroup 时加载全部合约
+  if (!CONFIG["symbolCodeGroup"]) {
+    return true;
+  }
+  for (const auto& sym : CONFIG["symbolCodeGroup"]) {
+    if (sym.as<std::string>() == exchSymbolCode) {
+      return true;
+    }
+  }
+  return false;
+}
+
+void BQTraderSpi::setSymbolTableDone() {
+  if (symbolTableDone_) {
+    return;
+  }
+  symbolTableDone_ = true;
+  LOG_I("Query symbol table done. [wanted = {}/{}]", wantedSymbolCount_,
+        wantedSymbolTotal_);
+  const auto mdSvc = dynamic_cast<MDSvcOfCTP*>(mdSvc_);
+  if (mdSvc != nullptr) {
+    mdSvc->getBarrierOfGetSymbolTable()->set_value();
+  }
+}
 
 //! 请求查询合约响应
-void BQTraderSpi::OnRspQryInstrument(CThostFtdcInstrumentField *pInstrument,
-                                     CThostFtdcRspInfoField *pRspInfo,
+void BQTraderSpi::OnRspQryInstrument(CThostFtdcInstrumentField* pInstrument,
+                                     CThostFtdcRspInfoField* pRspInfo,
                                      int nRequestID, bool bIsLast) {
   if (pRspInfo && pRspInfo->ErrorID != 0) {
     LOG_W("Query symbol table failed. [{} - {}]", pRspInfo->ErrorID,
           CodeConvert(pRspInfo->ErrorMsg, "gb2312", "utf8"));
     return;
   }
-  LOG_D("Query symbol table success. [{} - {} - {}]", pInstrument->ExchangeID,
-        pInstrument->InstrumentID,
-        CodeConvert(pInstrument->InstrumentName, "gb2312", "utf8"));
+  if (pInstrument != nullptr) {
+    //! 只加载配置 symbolCodeGroup 中指定的相关合约，避免加载全市场 6 万多个
+    //! 合约导致内存过大
+    if (isSymbolCodeWanted(pInstrument->InstrumentID)) {
+      LOG_D("Query symbol table success. [{} - {} - {}]",
+            pInstrument->ExchangeID, pInstrument->InstrumentID,
+            CodeConvert(pInstrument->InstrumentName, "gb2312", "utf8"));
 
-  auto rawMD = mdSvc_->getRawMDHandler()->makeRawMD(
-      MsgType::NewSymbol, pInstrument, sizeof(CThostFtdcInstrumentField),
-      bIsLast);
-  mdSvc_->getRawMDHandler()->dispatch(rawMD);
+      auto rawMD = mdSvc_->getRawMDHandler()->makeRawMD(
+          MsgType::NewSymbol, pInstrument, sizeof(CThostFtdcInstrumentField),
+          bIsLast);
+      mdSvc_->getRawMDHandler()->dispatch(rawMD);
+
+      //! 统计已收齐的相关合约数量
+      if (wantedSymbolTotal_ > 0) {
+        ++wantedSymbolCount_;
+      }
+    }
+  }
+
+  //! 相关合约收齐后即可结束等待，不必等 CTP 返回全市场合约（否则会超时）；
+  //! 未配置 symbolCodeGroup 时，退化为等 bIsLast 结束标志。
+  if (wantedSymbolTotal_ > 0 && wantedSymbolCount_ >= wantedSymbolTotal_) {
+    setSymbolTableDone();
+  } else if (bIsLast) {
+    setSymbolTableDone();
+  }
 }
 
 //! 错误应答
-void BQTraderSpi::OnRspError(CThostFtdcRspInfoField *pRspInfo, int nRequestID,
+void BQTraderSpi::OnRspError(CThostFtdcRspInfoField* pRspInfo, int nRequestID,
                              bool bIsLast) {
   const auto frontAddr = CONFIG["apiOfTD"]["frontAddr"].as<std::string>();
   if (pRspInfo && pRspInfo->ErrorID != 0) {

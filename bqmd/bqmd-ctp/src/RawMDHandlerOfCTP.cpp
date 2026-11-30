@@ -96,10 +96,9 @@ void RawMDHandlerOfCTP::handleNewSymbol(RawMDAsyncTaskSPtr& asyncTask) {
       recSymbolInfo->exchSymbolCode));
 
   if (asyncTask->task_->isLast_) {
+    //! barrier 已在 OnRspQryInstrument 收到 bIsLast 时 set，这里只记录日志
     LOG_I("Query symbol table success. [size = {}]",
           mdSvc_->getSymbolInfoTable()->size());
-    const auto mdSvc = dynamic_cast<MDSvcOfCTP*>(mdSvc_);
-    mdSvc->getBarrierOfGetSymbolTable()->set_value();
   }
 }
 

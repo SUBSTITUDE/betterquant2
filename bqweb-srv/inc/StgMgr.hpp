@@ -10,6 +10,9 @@
 
 #pragma once
 
+#define BOOST_PROCESS_VERSION 1
+#include <boost/process/v1.hpp>
+
 #include "def/BQConst.hpp"
 #include "def/BQDef.hpp"
 #include "def/Const.hpp"

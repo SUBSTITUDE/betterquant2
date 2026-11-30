@@ -10,6 +10,7 @@
 
 #pragma once
 
+#include <algorithm>
 #include <any>
 #include <charconv>
 #include <chrono>
@@ -17,6 +18,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstdlib>
+#include <cstring>
 #include <ctime>
 #include <deque>
 #include <forward_list>
@@ -25,6 +27,7 @@
 #include <future>
 #include <iomanip>
 #include <iostream>
+#include <limits>
 #include <list>
 #include <mutex>
 #include <optional>

@@ -61,7 +61,7 @@ std::tuple<int, std::string> StgMgr::startStg(UserId userId, StgId stgId,
       return {SCODE_START_STG_FAILED, GetStatusMsg(SCODE_START_STG_FAILED)};
     }
 
-    //！启动进程
+    // ！启动进程
     const auto cmd = fieldGroup[0];
     std::vector<std::string> args(  //
         std::begin(fieldGroup) + 1, std::end(fieldGroup));
@@ -201,7 +201,7 @@ void StgMgr::captureOutputOfStg(const ProcessInfoSPtr& processInfo,
         }
 
         //! 将输出追加到processInfo->message_
-        std::string str(boost::asio::buffer_cast<const char*>(buff), n);
+        std::string str(static_cast<const char*>(buff.data()), n);
         processInfo->message_.append(str);
 
         if (!ec) {

@@ -56,6 +56,7 @@
 #include <boost/algorithm/hex.hpp>
 #include <boost/algorithm/string.hpp>
 #include <boost/asio.hpp>
+#include <boost/asio/deadline_timer.hpp>
 #include <boost/asio/ssl/stream.hpp>
 #include <boost/asio/ssl/stream_base.hpp>
 #include <boost/asio/steady_timer.hpp>
@@ -127,8 +128,6 @@
 #include <boost/multiprecision/cpp_dec_float.hpp>
 #include <boost/multiprecision/cpp_int.hpp>
 #include <boost/optional.hpp>
-#include <boost/process.hpp>
-#include <boost/process/extend.hpp>
 #include <boost/random.hpp>
 #include <boost/range/algorithm_ext/erase.hpp>
 #include <boost/regex.hpp>

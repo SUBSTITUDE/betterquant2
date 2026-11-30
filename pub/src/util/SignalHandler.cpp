@@ -30,15 +30,9 @@ boost::asio::io_context& SignalHandler::io() noexcept { return io_; }
 
 void SignalHandler::run() {
   LOG_D("[{}] Signal svc start.", moduleName_);
-  boost::system::error_code ec;
-  const auto num = io_.run(ec);
-  if (ec) {
-    LOG_E("[{}] IO context run failed. [errno = {}, errmsg = {}]", moduleName_,
-          ec.value(), ec.message());
-    return;
-  }
-  LOG_D("[{}] IO context run successful. [errno = {}, errmsg = {}]",
-        moduleName_, ec.value(), ec.message());
+  const auto num = io_.run();
+  LOG_D("[{}] IO context run successful. [numOfHandles = {}]", moduleName_,
+        num);
 }
 
 void SignalHandler::setDefaultSignalHandler(const CBSignalHandler& value) {

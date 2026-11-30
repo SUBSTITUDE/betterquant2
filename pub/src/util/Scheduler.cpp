@@ -35,7 +35,7 @@ int Scheduler::start(const std::string& startTime) {
   }
 
   bool ioServiceIsReady = false;
-  io_.post([&ioServiceIsReady]() { ioServiceIsReady = true; });
+  boost::asio::post(io_, [&ioServiceIsReady]() { ioServiceIsReady = true; });
 
   auto ret = initTimer(startTime);
   if (ret != 0) {
@@ -124,18 +124,10 @@ void Scheduler::calcStartDatetime(const std::string& startTime,
 }
 
 void Scheduler::startIO() {
-  io_.reset();
-  boost::system::error_code ec;
-  const auto numOfHandles = io_.run(ec);
-  if (!ec) {
-    LOG_D("[{}] IO context run succcessful. [numOfHandles = {}]", moduleName_,
-          numOfHandles);
-  } else {
-    LOG_E(
-        "[{}] IO context run failed. [numOfHandles = {}, "
-        "errno = {}, errmsg = {}]",
-        moduleName_, numOfHandles, ec.value(), ec.message());
-  }
+  io_.restart();
+  const auto numOfHandles = io_.run();
+  LOG_D("[{}] IO context run succcessful. [numOfHandles = {}]", moduleName_,
+        numOfHandles);
 }
 
 void Scheduler::callFunc(const boost::system::error_code& e) {

@@ -1,0 +1,14 @@
+name: risk-plugin-max-order-vol
+version: 1.0.0
+enable: enable              # ← 这里要 enable，插件才会被加载
+
+maxOrderVol: 100            # ← 你的规则参数：单笔上限
+
+logger:
+  loggerName: "max-order-vol"
+  maxFiles: 10
+  maxSize: 104857600
+  outputDir: "data/logs/bqtd-srv"
+  outputFilename: "risk-plugin-max-order-vol"
+  rotatingSinkPattern: "[%Y%m%d %T.%f] [%L] [%t] [%s:%#] %v"
+  stdoutSinkPattern: "[%Y%m%d %^%L%$] [%t] [%s:%#] %v"

@@ -123,6 +123,8 @@ const static int SCODE_TD_SRV_RISK_IN_BLACK_LIST = 18032;
 const static int SCODE_TD_SRV_RISK_PNL_IS_NULL = 18041;
 const static int SCODE_TD_SRV_RISK_PNL_IS_TIMEOUT = 18042;
 const static int SCODE_TD_SRV_RISK_PNL_EXCEED_LIMIT = 18043;
+const static int SCODE_TD_SRV_RISK_EXCEED_MAX_ORDER_VOL = 18051;
+
 
 //! 外部比如交易所的一些错误码，系统内部使用
 const static int SCODE_TD_SVC_PARSE_HTTP_RSP_OF_ORDER_FAILED = -21001;
@@ -277,6 +279,8 @@ inline std::string GetStatusMsg(int statusCode) {
     return "Stg not start.";
   } else if (statusCode == SCODE_TD_SRV_RISK_EXCEED_FLOW_CTRL) {
     return "Exceed flow control in risk ctrl of td srv.";
+  } else if (statusCode == SCODE_TD_SRV_RISK_EXCEED_MAX_ORDER_VOL) {
+    return "tdSrv risk exceed max order vol";  
   } else if (statusCode == SCODE_TD_SRV_RISK_EXISTS_OPEN_PENDING_ORDERS) {
     return "There is already an open pending order for this contract today.";
   } else if (statusCode == SCODE_TD_SRV_RISK_EXISTS_OPEN_TDAY) {

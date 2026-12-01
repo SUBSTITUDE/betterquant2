@@ -1,0 +1,14 @@
+name: risk-plugin-max-order-value
+version: 1.0.0
+enable: enable
+
+maxOrderValue: 500000       # 单笔价值上限 = 价格 × 数量
+
+logger:
+  loggerName: "max-order-value"
+  maxFiles: 10
+  maxSize: 104857600
+  outputDir: "data/logs/bqtd-srv"
+  outputFilename: "risk-plugin-max-order-value"
+  rotatingSinkPattern: "[%Y%m%d %T.%f] [%L] [%t] [%s:%#] %v"
+  stdoutSinkPattern: "[%Y%m%d %^%L%$] [%t] [%s:%#] %v"

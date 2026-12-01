@@ -34,4 +34,4 @@ cd betterquant2 && sudo bash init-sys.sh && bash build-sln-all.sh
 > ```
 
 ## 学习笔记
-`doc/` 目录包含二次开发笔记：项目学习指南、运行与交易闭环问题、下单链路日志追踪、风控插件设计、面试话术等。
+`doc/` 目录包含二次开发笔记：项目学习指南、下单链路日志追踪等。

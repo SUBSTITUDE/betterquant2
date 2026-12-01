@@ -1,19 +1,37 @@
 [<img src="./assets/logo.png" width="180" />]()
 
-[![github](https://img.shields.io/badge/github-byrnexu-brightgreen.svg)](https://github.com/byrnexu)  ![visitors](https://visitor-badge.laobi.icu/badge?page_id=byrnexu.betterquant)  [![Open Source Love](https://badges.frapsoft.com/os/v1/open-source.svg?v=102)](https://github.com/byrnexu)
+**Better quant today, best quant tomorrow.** 💪
 
-**Better quant today, best quant tomorrow.** 💪  
+> 本仓库为 [byrnexu/betterquant2](https://github.com/byrnexu/betterquant2) 的二次开发 fork。
 
-欢迎fork/star，你的支持是这个项目越来越好的最大动力，BetterQuant 沟通交流群 431100199 （加入前请star项目并提供github用户名）
+## 二次开发改动
+
+基于上游 commit `6839ddb`，主要改动（详见 `doc/`）：
+
+- **环境升级**：Ubuntu 26.04 / gcc 15.2 / boost 1.90 / Python 3.14 下编译适配（含 `boost::asio` API 变更），第三方依赖切换国内镜像。
+- **自研风控插件**：新增「单笔最大订单量」「单笔价值上限」两条风控规则插件（Boost.DLL + NVI 框架），含 gtest 单测 + ASan/valgrind。
+- **码表按需收齐**：CTP 合约码表加载由「等全市场」改为「按需收齐」，抽取无依赖状态机 `SymbolTableCollector` + gtest。
+- **符号冲突修复**：解决 CTP 与 TDengine 库 `version` 符号介入（`LD_PRELOAD`）。
+- **账户路由对齐 + 国内期货 demo**：打通「行情 → 策略 → 风控 → 下单 → 柜台回报」仿真闭环。
 
 ## 用户手册
-参考 [WIKI](https://github.com/byrnexu/betterquant2/wiki) 
+参考 [WIKI](https://github.com/byrnexu/betterquant2/wiki)
 
-## 开发手册 
-参考 PDF [BetterQuant量化交易系统的设计和实现](https://github.com/byrnexu/betterquant2/blob/master/doc/BetterQuant%E9%87%8F%E5%8C%96%E4%BA%A4%E6%98%93%E7%B3%BB%E7%BB%9F%E7%9A%84%E8%AE%BE%E8%AE%A1%E5%92%8C%E5%AE%9E%E7%8E%B0.pdf)
+## 开发手册
+参考 PDF [BetterQuant 量化交易系统的设计和实现](./doc/BetterQuant量化交易系统的设计和实现.pdf)
 
 ## 编译
-&emsp;&emsp;目前在Ubuntu 20.04上编译通过，系统本身是跨平台的，只是在Ubuntu 20.04 LTS完善了初始化脚本，我是在 root 用户下测试的，请切换到 root 用户。
+
+在 **Ubuntu 26.04 / gcc 15** 上编译通过（原项目面向 Ubuntu 20.04，已适配新版工具链）：
+
 ```bash
-   cd betterquant2 && bash init-sys.sh && bash build-sln-all.sh
+cd betterquant2 && sudo bash init-sys.sh && bash build-sln-all.sh
 ```
+
+> 运行 CTP 网关需预加载 TDengine 的 libtaos 库，解决 CTP 库与 libtaos 的 `version` 符号冲突：
+> ```bash
+> LD_PRELOAD=/usr/local/taos/driver/libtaos.so.2.6.0.34 ./bqmd-ctp-d --conf=config/bqmd-ctp/bqmd-ctp.yaml
+> ```
+
+## 学习笔记
+`doc/` 目录包含二次开发笔记：项目学习指南、运行与交易闭环问题、下单链路日志追踪、风控插件设计、面试话术等。

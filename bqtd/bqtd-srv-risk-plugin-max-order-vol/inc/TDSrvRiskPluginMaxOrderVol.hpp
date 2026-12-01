@@ -21,6 +21,10 @@ class BOOST_SYMBOL_VISIBLE TDSrvRiskPluginMaxOrderVol : public TDSrvRiskPlugin {
 
   int doLoad() final;  // 读配置
 
+  int doOnRiskCtrlConfChg(const std::string& step, const Doc& doc,
+                          const std::string& conf, std::uint32_t combNo,
+                          std::uint32_t threadNo) final;
+
   std::tuple<int, std::string> doOnOrder(const OrderInfoSPtr& order,
                                          std::uint32_t combNo,
                                          std::uint32_t threadNo) final;

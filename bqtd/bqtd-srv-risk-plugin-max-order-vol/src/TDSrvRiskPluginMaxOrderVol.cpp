@@ -18,11 +18,33 @@ int TDSrvRiskPluginMaxOrderVol::doLoad() {
   return 0;
 }
 
-// 核心规则：orderSize 超过配置上限即拦截
+int TDSrvRiskPluginMaxOrderVol::doOnRiskCtrlConfChg(const std::string& step,
+                                                    const Doc& doc,
+                                                    const std::string& conf,
+                                                    std::uint32_t combNo,
+                                                    std::uint32_t threadNo) {
+  // 基类 onRiskCtrlConfChg 已按 step/pluginName 过滤后回调到这里；
+  // doc 是 rapidjson，规则参数若随消息携带则重新读取（热更新）
+  if (doc.HasMember("data") && doc["data"].IsObject() &&
+      doc["data"].HasMember("maxOrderVol") &&
+      doc["data"]["maxOrderVol"].IsNumber()) {
+    maxOrderVol_ = doc["data"]["maxOrderVol"].GetDouble();
+    L_I(logger(), "[{}] maxOrderVol updated to {} in step {}.", name(),
+        maxOrderVol_, step);
+  }
+  return 0;
+}
+
 std::tuple<int, std::string> TDSrvRiskPluginMaxOrderVol::doOnOrder(
     const OrderInfoSPtr& order, std::uint32_t combNo, std::uint32_t threadNo) {
   if (order->orderSize_ > maxOrderVol_) {
-    return {SCODE_TD_SRV_RISK_EXCEED_MAX_ORDER_VOL, ""};
+    const auto statusMsg = fmt::format("Order size {} exceed max {}.",
+                                       order->orderSize_, maxOrderVol_);
+    L_W(logger(), "[{}] {}", name(), statusMsg);
+    saveTriggerInfoToDB("risk-plugin-max-order-vol",
+                        SCODE_TD_SRV_RISK_EXCEED_MAX_ORDER_VOL, statusMsg,
+                        statusMsg);
+    return {SCODE_TD_SRV_RISK_EXCEED_MAX_ORDER_VOL, statusMsg};
   }
   return {0, ""};
 }

@@ -158,15 +158,15 @@ void BQTraderSpi::OnRspSettlementInfoConfirm(
   const auto frontAddr = CONFIG["apiOfTD"]["frontAddr"].as<std::string>();
 
   //! 初始化码表过滤状态：统计需要加载的相关合约数量
-  wantedSymbolCount_ = 0;
-  wantedSymbolTotal_ = 0;
   symbolTableDone_ = false;
+  std::uint32_t wantedTotal = 0;
   if (CONFIG["symbolCodeGroup"]) {
     for (const auto& sym : CONFIG["symbolCodeGroup"]) {
       (void)sym;
-      ++wantedSymbolTotal_;
+      ++wantedTotal;
     }
   }
+  collector_.reset(wantedTotal);
 
   //! 请求查询合约
   LOG_I("User {} of broker {} begin to query symbol table.", userID, brokerID);
@@ -198,8 +198,8 @@ void BQTraderSpi::setSymbolTableDone() {
     return;
   }
   symbolTableDone_ = true;
-  LOG_I("Query symbol table done. [wanted = {}/{}]", wantedSymbolCount_,
-        wantedSymbolTotal_);
+  LOG_I("Query symbol table done. [wanted = {}/{}]", collector_.wantedCount(),
+        collector_.wantedTotal());
   const auto mdSvc = dynamic_cast<MDSvcOfCTP*>(mdSvc_);
   if (mdSvc != nullptr) {
     mdSvc->getBarrierOfGetSymbolTable()->set_value();
@@ -215,6 +215,7 @@ void BQTraderSpi::OnRspQryInstrument(CThostFtdcInstrumentField* pInstrument,
           CodeConvert(pRspInfo->ErrorMsg, "gb2312", "utf8"));
     return;
   }
+  bool isWanted = false;
   if (pInstrument != nullptr) {
     //! 只加载配置 symbolCodeGroup 中指定的相关合约，避免加载全市场 6 万多个
     //! 合约导致内存过大
@@ -227,19 +228,13 @@ void BQTraderSpi::OnRspQryInstrument(CThostFtdcInstrumentField* pInstrument,
           MsgType::NewSymbol, pInstrument, sizeof(CThostFtdcInstrumentField),
           bIsLast);
       mdSvc_->getRawMDHandler()->dispatch(rawMD);
-
-      //! 统计已收齐的相关合约数量
-      if (wantedSymbolTotal_ > 0) {
-        ++wantedSymbolCount_;
-      }
+      isWanted = true;
     }
   }
 
   //! 相关合约收齐后即可结束等待，不必等 CTP 返回全市场合约（否则会超时）；
   //! 未配置 symbolCodeGroup 时，退化为等 bIsLast 结束标志。
-  if (wantedSymbolTotal_ > 0 && wantedSymbolCount_ >= wantedSymbolTotal_) {
-    setSymbolTableDone();
-  } else if (bIsLast) {
+  if (collector_.onInstrument(isWanted, bIsLast)) {
     setSymbolTableDone();
   }
 }

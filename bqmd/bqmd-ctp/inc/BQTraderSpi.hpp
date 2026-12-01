@@ -10,6 +10,7 @@
 #pragma once
 
 #include "API.hpp"
+#include "SymbolTableCollector.hpp"
 #include "util/Pch.hpp"
 
 namespace bq::md::svc {
@@ -75,10 +76,9 @@ class BQTraderSpi : public CThostFtdcTraderSpi {
 
   std::atomic_int requestID_{0};
 
-  //! 相关合约已收齐的数量 / 配置要求的数量
-  std::uint32_t wantedSymbolCount_{0};
-  std::uint32_t wantedSymbolTotal_{0};
-  //! 防止 set_value 被重复调用
+  //! 码表「按需收齐」状态机（见 SymbolTableCollector.hpp）
+  SymbolTableCollector collector_;
+  //! 防止 set_value 被重复调用（promise 只能 set 一次）
   bool symbolTableDone_{false};
 };
 
